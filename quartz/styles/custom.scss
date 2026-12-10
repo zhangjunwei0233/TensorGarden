@@ -1,19 +1,55 @@
 @use "./base.scss";
 
-// Custom font stacks with Chinese support
+// Self-hosted English & Code fonts (matching PlayResearch/project-pages)
+@font-face {
+  font-family: "Athletics";
+  src: url("./static/fonts/Athletics/Athletics-Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Athletics";
+  src: url("./static/fonts/Athletics/Athletics-Italic.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Athletics";
+  src: url("./static/fonts/Athletics/Athletics-Medium.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono";
+  src: url("./static/fonts/MapleMono/maple-mono-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+// English uses Athletics across headings & body (Regular for body, Medium for bold/headings to match LXGW WenKai weight);
+// Chinese falls back cleanly to Simplified Chinese LXGW WenKai (bottom-left punctuation);
+// Code uses Maple Mono.
 :root {
-  --headerFont: "LXGW WenKai TC", "Schibsted Grotesk", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
-  --bodyFont: "LXGW WenKai TC", "Source Sans Pro", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
-  --codeFont: "LXGW WenKai Mono TC", "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace !important;
+  --titleFont: "Athletics", "LXGW WenKai", system-ui, -apple-system, sans-serif !important;
+  --headerFont: "Athletics", "LXGW WenKai", system-ui, -apple-system, sans-serif !important;
+  --bodyFont: "Athletics", "LXGW WenKai", system-ui, -apple-system, sans-serif !important;
+  --codeFont: "Maple Mono NF CN", "Maple Mono", "LXGW WenKai", ui-monospace, SFMono-Regular, Menlo, monospace !important;
 }
 
 .page .center article {
   img {
     display: block;
-    margin: 1.25rem auto;
+    margin: 1.5rem auto;
+    max-width: 100%;
+    height: auto;
   }
 
-  figure {
+  figure:not([data-rehype-pretty-code-figure]) {
     text-align: center;
 
     img {
@@ -24,6 +60,24 @@
       text-align: center;
       color: var(--gray);
       margin-top: 0.5rem;
+      font-size: 0.9rem;
     }
   }
+
+  figure[data-rehype-pretty-code-figure] {
+    text-align: left;
+  }
+}
+
+// Custom "Eureka" callout for cross-domain insights & aha moments
+.callout[data-callout="eureka"] {
+  --color: #b88424;
+  --border: #b8842444;
+  --bg: #b884240e;
+  --callout-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>');
+}
+
+// Seamlessly adapt open-canvas transparent SVGs to dark mode
+:root[saved-theme="dark"] .page .center article img[src$=".svg"] {
+  filter: invert(0.91) hue-rotate(180deg);
 }

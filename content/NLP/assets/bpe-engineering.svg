@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" width="760" height="324" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#242424" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-body" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#4c4c4c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#8c8780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-rule" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#dedad2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#284b63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3b7668" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#b8563a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+  <text x="16.0" y="22.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#242424" text-anchor="start" dominant-baseline="alphabetic">宏观架构  跳过无关预词，消除全表扫描</text>
+  <rect x="16" y="38" width="186" height="114" rx="8" fill="#f3f0ea"/>
+  <text x="30.0" y="60.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#242424" text-anchor="start" dominant-baseline="alphabetic">懒删除最大堆</text>
+  <line x1="30.0" y1="70.0" x2="188.0" y2="70.0" stroke="#dfd9ce" stroke-width="0.8"/>
+  <rect x="26" y="78" width="166" height="26" rx="4" fill="#dff0eb"/>
+  <text x="36.0" y="91.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="12" font-weight="600" fill="#3b7668" text-anchor="start" dominant-baseline="central">top  4  (u, g)</text>
+  <text x="36.0" y="122.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11.5" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">stale 5  (a, b)  ✗</text>
+  <text x="36.0" y="140.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">O(log P) 取最大值</text>
+  <line x1="206.0" y1="94.0" x2="248.0" y2="94.0" stroke="#3b7668" stroke-width="1.35" marker-end="url(#arr-sage)"/>
+  <text x="227.0" y="86.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#3b7668" text-anchor="middle" dominant-baseline="alphabetic">核对</text>
+  <rect x="254" y="38" width="218" height="114" rx="8" fill="#f3f0ea"/>
+  <text x="268.0" y="60.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#242424" text-anchor="start" dominant-baseline="alphabetic">倒排索引  Pair Table</text>
+  <line x1="268.0" y1="70.0" x2="458.0" y2="70.0" stroke="#dfd9ce" stroke-width="0.8"/>
+  <rect x="264" y="78" width="198" height="26" rx="4" fill="#dff0eb"/>
+  <text x="274.0" y="91.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11.8" font-weight="600" fill="#3b7668" text-anchor="start" dominant-baseline="central">(u, g) → 4  {0, 1, 2}</text>
+  <text x="274.0" y="122.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11.5" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">(␠, b) → 2  {2}</text>
+  <text x="274.0" y="140.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">按 pair 直达受影响预词</text>
+  <line x1="476.0" y1="94.0" x2="534.0" y2="94.0" stroke="#3b7668" stroke-width="1.35" marker-end="url(#arr-sage)"/>
+  <text x="505.0" y="86.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#3b7668" text-anchor="middle" dominant-baseline="alphabetic">精准定位</text>
+  <text x="544.0" y="58.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#3b7668" text-anchor="start" dominant-baseline="alphabetic">只更新命中的预词</text>
+  <rect x="544.0" y="72.0" width="196.0" height="24.0" rx="4" fill="#dff0eb"/>
+  <text x="642.0" y="84.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11.5" font-weight="600" fill="#23574b" text-anchor="middle" dominant-baseline="central">pid 0..2  含 (u, g) → 合并</text>
+  <rect x="544.0" y="102.0" width="196.0" height="24.0" rx="4" fill="#efede8"/>
+  <text x="642.0" y="114.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11.5" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">pid 3..N  其余预词 → 跳过</text>
+  <path d="M 642 132 L 642 162 L 363 162 L 363 156" fill="none" stroke="#8c8780" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <text x="502.0" y="174.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#8c8780" text-anchor="middle" dominant-baseline="alphabetic">仅回写受影响的边界 delta 并 push 新计数</text>
+  <line x1="16.0" y1="194.0" x2="744.0" y2="194.0" stroke="#dedad2" stroke-width="0.8"/>
+  <text x="16.0" y="218.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#242424" text-anchor="start" dominant-baseline="alphabetic">微观更新  合并 (A, B) 时只改紧邻的 4 个边界对</text>
+  <rect x="16.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="32.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">…</text>
+  <rect x="53.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="69.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">X</text>
+  <rect x="90.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#f8e8e2"/>
+  <text x="106.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="600" fill="#9a3f25" text-anchor="middle" dominant-baseline="central">A</text>
+  <rect x="127.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#f8e8e2"/>
+  <text x="143.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="600" fill="#9a3f25" text-anchor="middle" dominant-baseline="central">B</text>
+  <rect x="164.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="180.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">Y</text>
+  <rect x="201.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="217.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">…</text>
+  <path d="M 55.0 272.0 L 55.0 277.0 L 194.0 277.0 L 194.0 272.0" fill="none" stroke="#b8563a" stroke-width="1.15" stroke-linecap="round"/>
+  <text x="124.5" y="291.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11" font-weight="600" fill="#b8563a" text-anchor="middle" dominant-baseline="alphabetic">- (X, A)   - (B, Y)</text>
+  <line x1="252.0" y1="253.0" x2="326.0" y2="253.0" stroke="#3b7668" stroke-width="1.4" marker-end="url(#arr-sage)"/>
+  <text x="289.0" y="244.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#3b7668" text-anchor="middle" dominant-baseline="alphabetic">合并 (A, B)</text>
+  <rect x="336.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="352.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">…</text>
+  <rect x="373.0" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="389.0" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">X</text>
+  <rect x="410.0" y="238.0" width="32.1" height="30.0" rx="4" fill="#dff0eb"/>
+  <text x="426.1" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="600" fill="#23574b" text-anchor="middle" dominant-baseline="central">AB</text>
+  <rect x="447.1" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="463.1" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">Y</text>
+  <rect x="484.1" y="238.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="500.1" y="253.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="13" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">…</text>
+  <path d="M 375.0 272.0 L 375.0 277.0 L 477.1 277.0 L 477.1 272.0" fill="none" stroke="#3b7668" stroke-width="1.15" stroke-linecap="round"/>
+  <text x="426.1" y="291.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="11" font-weight="600" fill="#3b7668" text-anchor="middle" dominant-baseline="alphabetic">+ (X, AB)   + (AB, Y)</text>
+  <text x="558.0" y="253.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">词内其余位置（…）完全不变</text>
+</svg>

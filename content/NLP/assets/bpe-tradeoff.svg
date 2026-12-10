@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 174" width="680" height="174" role="img">
+<defs>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#242424" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-body" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#4c4c4c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#8c8780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-rule" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#dedad2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#284b63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3b7668" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arr-warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#b8563a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+  <text x="16.0" y="35.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">整词</text>
+  <rect x="120.0" y="20.0" width="62.7" height="30.0" rx="4" fill="#efede8"/>
+  <text x="151.4" y="35.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">hugs</text>
+  <text x="336.0" y="35.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#4c4c4c" text-anchor="start" dominant-baseline="central">序列最短，词表装不完</text>
+  <line x1="16.0" y1="64.0" x2="664.0" y2="64.0" stroke="#dedad2" stroke-width="0.75"/>
+  <text x="16.0" y="91.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#8c8780" text-anchor="start" dominant-baseline="central">字节</text>
+  <rect x="120.0" y="76.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="136.0" y="91.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">h</text>
+  <rect x="157.0" y="76.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="173.0" y="91.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">u</text>
+  <rect x="194.0" y="76.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="210.0" y="91.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">g</text>
+  <rect x="231.0" y="76.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="247.0" y="91.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">s</text>
+  <text x="336.0" y="91.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#4c4c4c" text-anchor="start" dominant-baseline="central">词表极小，序列被拉长</text>
+  <line x1="16.0" y1="120.0" x2="664.0" y2="120.0" stroke="#dedad2" stroke-width="0.75"/>
+  <text x="16.0" y="147.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#242424" text-anchor="start" dominant-baseline="central">BPE 子词</text>
+  <rect x="120.0" y="132.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="136.0" y="147.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">h</text>
+  <rect x="157.0" y="132.0" width="37.4" height="30.0" rx="4" fill="#dff0eb"/>
+  <text x="175.7" y="147.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="600" fill="#23574b" text-anchor="middle" dominant-baseline="central">ug</text>
+  <rect x="199.4" y="132.0" width="32.0" height="30.0" rx="4" fill="#efede8"/>
+  <text x="215.4" y="147.0" font-family="'SF Mono', 'JetBrains Mono', 'LXGW WenKai Mono TC', Menlo, Monaco, Consolas, 'PingFang SC', monospace" font-size="14" font-weight="400" fill="#2f2f2f" text-anchor="middle" dominant-baseline="central">s</text>
+  <text x="336.0" y="147.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#242424" text-anchor="start" dominant-baseline="central">常见片段打包，陌生拼法拆开</text>
+</svg>

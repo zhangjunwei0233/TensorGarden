@@ -12,6 +12,7 @@ aliases:
 
 1. **自然语言理解**
 
+- 文本切分与表示：[[BPE 分词器 (Byte-Pair Encoding)]]
 - 让机器理解单词：[[词向量化 (Word2Vec)]]
 - 让机器理解句子结构：[[依存句法分析 (Dependency Parsing)]]
 
