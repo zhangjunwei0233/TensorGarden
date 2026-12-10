@@ -58,7 +58,8 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
       return null
     }
 
-    const crumbs: CrumbData[] = pathNodes.map((node, idx) => {
+    const isZh = fileData.slug === "zh/index" || fileData.slug!.startsWith("zh/")
+    let crumbs: CrumbData[] = pathNodes.map((node, idx) => {
       const crumb = formatCrumb(node.displayName, fileData.slug!, simplifySlug(node.slug))
       if (idx === 0) {
         crumb.displayName = options.rootName
@@ -71,6 +72,15 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
 
       return crumb
     })
+
+    // On Chinese pages, make the `zh` node the root crumb ("首页") and drop the English root
+    if (isZh && crumbs.length >= 2) {
+      crumbs = crumbs.slice(1)
+      crumbs[0].displayName = "首页"
+      if (crumbs.length === 1) {
+        crumbs[0].path = ""
+      }
+    }
 
     if (!options.showCurrentPage) {
       crumbs.pop()

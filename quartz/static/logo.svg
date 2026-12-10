@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TensorGarden">
   <!-- Neural Y-branch edges -->
-  <path d="M32 53 L32 34 L17.5 18.5" fill="none" stroke="#2f5670" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Upper-right lush leaf sprouting cleanly from center node -->
-  <path d="M36 30.8 C38.6 17.5 47 11 56 13 C55 23.5 47 31 36 30.8 Z" fill="#4d8576"/>
-  <!-- Lower-left soft baby leaf on lower stem (clear of upper-left neuron) -->
-  <path d="M29 45.2 C19 45.8 11.8 40.4 10.8 32.4 C19 31.4 26 36.8 29 45.2 Z" fill="#88b8a9"/>
+  <path d="M32 53 L32 34 L17.5 18.5" fill="none" stroke="#3a7060" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Upper-right lush botanical leaf sprouting cleanly from center node -->
+  <path d="M36 30.8 C38.6 17.5 47 11 56 13 C55 23.5 47 31 36 30.8 Z" fill="#5e9682"/>
+  <!-- Lower-left soft sage baby leaf on lower stem -->
+  <path d="M29 45.2 C19 45.8 11.8 40.4 10.8 32.4 C19 31.4 26 36.8 29 45.2 Z" fill="#96c4b3"/>
   <!-- 3 connected neuron nodes -->
-  <circle cx="32" cy="53" r="5.3" fill="#2f5670"/>
-  <circle cx="32" cy="34" r="4.9" fill="#2f5670"/>
-  <circle cx="17.5" cy="18.5" r="5.6" fill="#d48261"/>
+  <circle cx="32" cy="53" r="5.3" fill="#3a7060"/>
+  <circle cx="32" cy="34" r="4.9" fill="#3a7060"/>
+  <circle cx="17.5" cy="18.5" r="5.6" fill="#e5922e"/>
 </svg>

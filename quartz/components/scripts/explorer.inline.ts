@@ -87,6 +87,7 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
   a.href = resolveRelative(currentSlug, node.slug)
   a.dataset.for = node.slug
   a.textContent = node.displayName
+  a.title = node.displayName
 
   if (currentSlug === node.slug) {
     a.classList.add("active")
@@ -128,10 +129,12 @@ function createFolderNode(
     a.dataset.for = folderPath
     a.className = "folder-title"
     a.textContent = node.displayName
+    a.title = node.displayName
     button.replaceWith(a)
   } else {
     const span = titleContainer.querySelector(".folder-title") as HTMLElement
     span.textContent = node.displayName
+    span.title = node.displayName
   }
 
   // if the saved state is collapsed or the default state is collapsed
@@ -182,7 +185,11 @@ async function setupExplorer(currentSlug: FullSlug) {
     )
 
     const data = await fetchData
-    const entries = [...Object.entries(data)] as [FullSlug, ContentDetails][]
+    const isZh = currentSlug === "zh/index" || currentSlug.startsWith("zh/")
+    const entries = ([...Object.entries(data)] as [FullSlug, ContentDetails][]).filter(([slug]) => {
+      const slugIsZh = slug === "zh/index" || slug.startsWith("zh/")
+      return isZh ? slugIsZh : !slugIsZh
+    })
     const trie = FileTrieNode.fromEntries(entries)
 
     // Apply functions in order
@@ -200,8 +207,12 @@ async function setupExplorer(currentSlug: FullSlug) {
       }
     }
 
+    // On Chinese pages, unwrap the top-level `zh` folder so Chinese categories appear directly at root
+    const displayRoot =
+      isZh ? (trie.children.find((child) => child.isFolder && child.slugSegment === "zh") ?? trie) : trie
+
     // Get folder paths for state management
-    const folderPaths = trie.getFolderPaths()
+    const folderPaths = displayRoot.getFolderPaths()
     currentExplorerState = folderPaths.map((path) => {
       const previousState = oldIndex.get(path)
       return {
@@ -216,7 +227,7 @@ async function setupExplorer(currentSlug: FullSlug) {
 
     // Create and insert new content
     const fragment = document.createDocumentFragment()
-    for (const child of trie.children) {
+    for (const child of displayRoot.children) {
       const node = child.isFolder
         ? createFolderNode(currentSlug, child, opts)
         : createFileNode(currentSlug, child)

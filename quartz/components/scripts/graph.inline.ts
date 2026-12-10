@@ -90,11 +90,14 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     showArrows,
   } = JSON.parse(graph.dataset["cfg"]!) as D3Config
 
+  const isZh = fullSlug === "zh/index" || fullSlug.startsWith("zh/")
   const data: Map<SimpleSlug, ContentDetails> = new Map(
-    Object.entries<ContentDetails>(await fetchData).map(([k, v]) => [
-      simplifySlug(k as FullSlug),
-      v,
-    ]),
+    Object.entries<ContentDetails>(await fetchData)
+      .filter(([k]) => {
+        const keyIsZh = k === "zh/index" || k.startsWith("zh/")
+        return isZh ? keyIsZh : !keyIsZh
+      })
+      .map(([k, v]) => [simplifySlug(k as FullSlug), v]),
   )
   const links: SimpleLinkData[] = []
   const tags: SimpleSlug[] = []

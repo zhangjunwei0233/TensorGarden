@@ -1,15 +1,18 @@
-import { joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, joinSegments, pathToRoot, resolveRelative } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
 import { i18n } from "../i18n"
 
 const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzComponentProps) => {
   const title = cfg?.pageTitle ?? i18n(cfg.locale).propertyDefaults.title
-  const baseDir = pathToRoot(fileData.slug!)
+  const slug = fileData.slug!
+  const isZh = slug === "zh" || slug === "zh/index" || slug.startsWith("zh/")
+  const baseDir = pathToRoot(slug)
+  const homeHref = isZh ? resolveRelative(slug, "zh/index" as FullSlug) : baseDir
   const logoPath = joinSegments(baseDir, "static/logo.svg")
   return (
     <h2 class={classNames(displayClass, "page-title")}>
-      <a href={baseDir}>
+      <a href={homeHref}>
         <img class="page-title-logo" src={logoPath} alt="" width={28} height={28} />
         <span>{title}</span>
       </a>

@@ -39,9 +39,94 @@
   --headerFont: "Athletics", "LXGW WenKai", system-ui, -apple-system, sans-serif !important;
   --bodyFont: "Athletics", "LXGW WenKai", system-ui, -apple-system, sans-serif !important;
   --codeFont: "Maple Mono NF CN", "Maple Mono", "LXGW WenKai", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  --strongColor: #224a3f;
+  --folderColor: #5e8a78;
+  --activeNavColor: #2f5d50;
+}
+
+:root[saved-theme="dark"] {
+  --strongColor: #98cbb8;
+  --folderColor: #6c9183;
+  --activeNavColor: #98cbb8;
+}
+
+// Wider desktop canvas & sidebars with clean single-line Explorer items
+.page {
+  max-width: 1640px;
+
+  & > #quartz-body {
+    @media all and (min-width: 801px) {
+      & .sidebar.left {
+        padding: 6rem 1.5rem 2rem 1.5rem;
+      }
+    }
+    @media all and (min-width: 1201px) {
+      & .sidebar.right {
+        padding: 6rem 1.5rem 2rem 1.5rem;
+      }
+    }
+  }
+}
+
+.explorer-content {
+  & ul {
+    & li {
+      min-width: 0;
+    }
+
+    & li > a {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.75;
+    }
+  }
+
+  .folder-outer > ul {
+    margin-left: 5px;
+    padding-left: 0.65rem;
+  }
+
+  .folder-container {
+    min-width: 0;
+
+    & > div {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    & div > a,
+    & div > button,
+    & div > button > span {
+      display: block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
 }
 
 .page .center article {
+  // Distinct, warm editorial accent for bold emphasis (never confused with blue links)
+  p strong,
+  li strong,
+  td strong,
+  blockquote strong {
+    color: var(--strongColor);
+  }
+
+  a strong,
+  h1 strong,
+  h2 strong,
+  h3 strong,
+  h4 strong,
+  .callout-title strong {
+    color: inherit;
+  }
+
   img {
     display: block;
     margin: 1.5rem auto;
@@ -67,14 +152,205 @@
   figure[data-rehype-pretty-code-figure] {
     text-align: left;
   }
+
+  .table-container > table {
+    margin: 1.25rem auto;
+  }
 }
 
-// Custom "Eureka" callout for cross-domain insights & aha moments
+// Collapsible header bar for titled code blocks (e.g. ```python title="Vanilla 实现")
+figure[data-rehype-pretty-code-figure].code-collapsible {
+  text-align: left;
+  margin: 1.25rem 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 7px;
+  overflow: hidden;
+  background-color: var(--light);
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--gray) 60%, var(--lightgray));
+  }
+
+  & > [data-rehype-pretty-code-title] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: auto;
+    margin: 0;
+    padding: 0.52rem 0.85rem;
+    border: none;
+    border-bottom: 1px solid var(--lightgray);
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--lightgray) 38%, var(--light));
+    font-family: var(--bodyFont);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--dark);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--lightgray) 58%, var(--light));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: -2px;
+    }
+  }
+
+  &.is-collapsed > [data-rehype-pretty-code-title] {
+    border-bottom-color: transparent;
+  }
+
+  .code-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .code-fold-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    background-color: var(--darkgray);
+    opacity: 0.7;
+    mask-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpolyline points="6 9 12 15 18 9"%3E%3C/polyline%3E%3C/svg%3E');
+    mask-size: 15px 15px;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    transition:
+      transform 0.18s ease,
+      opacity 0.15s ease;
+  }
+
+  & > [data-rehype-pretty-code-title]:hover .code-fold-icon {
+    opacity: 1;
+  }
+
+  &.is-collapsed .code-fold-icon {
+    transform: rotateZ(-90deg);
+  }
+
+  .code-header-title {
+    font-weight: 600;
+    color: var(--dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .code-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .code-header-lang {
+    font-family: var(--codeFont);
+    font-size: 0.74rem;
+    color: var(--darkgray);
+    opacity: 0.65;
+    letter-spacing: 0.02em;
+  }
+
+  .code-header-copy.clipboard-button {
+    position: static;
+    float: none;
+    margin: 0;
+    padding: 0.24rem;
+    opacity: 0.65;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--darkgray);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      opacity 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    & > svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      filter: none;
+    }
+
+    &:hover {
+      opacity: 1;
+      background-color: color-mix(in srgb, var(--lightgray) 80%, transparent);
+      border-color: var(--lightgray);
+    }
+  }
+
+  .code-collapsible-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  &.is-collapsed > .code-collapsible-body {
+    grid-template-rows: 0fr;
+  }
+
+  .code-collapsible-inner {
+    min-height: 0;
+    overflow: hidden;
+
+    & > pre {
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+    }
+  }
+}
+
+// Unified subtle hover accent across the toolbar icons (Darkmode, LanguageToggle, ReaderMode)
+.darkmode:hover svg {
+  fill: var(--secondary);
+}
+
+.readermode:hover svg {
+  fill: var(--secondary);
+  stroke: var(--secondary);
+}
+
+// Harmonize callouts: Note in calm academic blue, Eureka in TensorGarden botanical green
+.callout[data-callout="note"] {
+  --color: #3b6ea5;
+  --border: #3b6ea53d;
+  --bg: #3b6ea50c;
+}
+
+:root[saved-theme="dark"] .callout[data-callout="note"] {
+  --color: #7daee0;
+  --border: #7daee044;
+  --bg: #7daee012;
+}
+
+// Custom "Eureka" callout for cross-domain insights & aha moments (clean sunlit orange-amber echoing logo spark)
 .callout[data-callout="eureka"] {
-  --color: #b88424;
-  --border: #b8842444;
-  --bg: #b884240e;
+  --color: #d97706;
+  --border: rgba(217, 119, 6, 0.30);
+  --bg: rgba(217, 119, 6, 0.065);
   --callout-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>');
+}
+
+:root[saved-theme="dark"] .callout[data-callout="eureka"] {
+  --color: #d49a4c;
+  --border: rgba(212, 154, 76, 0.24);
+  --bg: rgba(212, 154, 76, 0.065);
 }
 
 // Seamlessly adapt open-canvas transparent SVGs to dark mode

@@ -121,13 +121,22 @@ button.desktop-explorer {
     overscroll-behavior: contain;
 
     & li > a {
-      color: var(--dark);
+      color: var(--darkgray);
       opacity: 0.75;
       pointer-events: all;
+      transition:
+        color 0.15s ease,
+        opacity 0.15s ease;
+
+      &:hover {
+        opacity: 1;
+        color: var(--activeNavColor, var(--secondary));
+      }
 
       &.active {
         opacity: 1;
-        color: var(--tertiary);
+        color: var(--activeNavColor, var(--secondary));
+        font-weight: $semiBoldWeight;
       }
     }
   }
@@ -161,20 +170,26 @@ button.desktop-explorer {
   user-select: none;
 
   & div > a {
-    color: var(--secondary);
+    color: var(--folderColor, var(--tertiary));
     font-family: var(--headerFont);
     font-size: 0.95rem;
-    font-weight: $semiBoldWeight;
+    font-weight: $boldWeight;
     line-height: 1.5rem;
     display: inline-block;
+    transition: color 0.15s ease;
+
+    &.active {
+      color: var(--activeNavColor, var(--secondary));
+      font-weight: $boldWeight;
+    }
   }
 
   & div > a:hover {
-    color: var(--tertiary);
+    color: var(--activeNavColor, var(--secondary));
   }
 
   & div > button {
-    color: var(--dark);
+    color: var(--folderColor, var(--tertiary));
     background-color: transparent;
     border: none;
     text-align: left;
@@ -188,20 +203,27 @@ button.desktop-explorer {
     & span {
       font-size: 0.95rem;
       display: inline-block;
-      color: var(--secondary);
-      font-weight: $semiBoldWeight;
+      color: var(--folderColor, var(--tertiary));
+      font-weight: $boldWeight;
       margin: 0;
       line-height: 1.5rem;
       pointer-events: none;
+      transition: color 0.15s ease;
+    }
+
+    &:hover span {
+      color: var(--activeNavColor, var(--secondary));
     }
   }
 }
 
 .folder-icon {
   margin-right: 5px;
-  color: var(--secondary);
+  color: var(--gray);
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    color 0.15s ease;
   backface-visibility: visible;
   flex-shrink: 0;
 }
@@ -211,7 +233,7 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
 }
 
 .folder-icon:hover {
-  color: var(--tertiary);
+  color: var(--activeNavColor, var(--secondary));
 }
 
 .explorer {

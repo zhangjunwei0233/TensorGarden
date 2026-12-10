@@ -10,7 +10,7 @@ sys.path.insert(0, str(DIAGRAMS_ROOT))
 
 from lg_svg import Canvas, COLORS, FONT_SANS  # noqa: E402
 
-OUT_DIR = DIAGRAMS_ROOT.parent / "content" / "NLP" / "assets"
+OUT_DIR = DIAGRAMS_ROOT.parent / "content" / "zh" / "NLP" / "assets"
 
 
 def make_tradeoff() -> Path:

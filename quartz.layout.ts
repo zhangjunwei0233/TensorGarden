@@ -19,7 +19,7 @@ export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
+      condition: (page) => page.fileData.slug !== "index" && page.fileData.slug !== "zh/index",
     }),
     Component.ArticleTitle(),
     Component.ContentMeta(),
@@ -35,6 +35,7 @@ export const defaultContentPageLayout: PageLayout = {
           grow: true,
         },
         { Component: Component.Darkmode() },
+        { Component: Component.LanguageToggle() },
         { Component: Component.ReaderMode() },
       ],
     }),
@@ -70,6 +71,8 @@ export const defaultListPageLayout: PageLayout = {
           grow: true,
         },
         { Component: Component.Darkmode() },
+        { Component: Component.LanguageToggle() },
+        { Component: Component.ReaderMode() },
       ],
     }),
     Component.Explorer(),

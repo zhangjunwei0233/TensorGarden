@@ -4,6 +4,31 @@ const svgCheck =
   '<svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true"><path fill-rule="evenodd" fill="rgb(63, 185, 80)" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"></path></svg>'
 
 document.addEventListener("nav", () => {
+  const collapsibleFigures = document.querySelectorAll<HTMLElement>("figure.code-collapsible")
+  for (const fig of collapsibleFigures) {
+    const header = fig.querySelector<HTMLElement>(":scope > figcaption[data-rehype-pretty-code-title]")
+    if (!header) continue
+
+    const toggle = () => {
+      const collapsed = fig.classList.toggle("is-collapsed")
+      header.setAttribute("aria-expanded", String(!collapsed))
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault()
+        toggle()
+      }
+    }
+
+    header.addEventListener("click", toggle)
+    header.addEventListener("keydown", onKeyDown)
+    window.addCleanup(() => {
+      header.removeEventListener("click", toggle)
+      header.removeEventListener("keydown", onKeyDown)
+    })
+  }
+
   const els = document.getElementsByTagName("pre")
   for (let i = 0; i < els.length; i++) {
     const codeBlock = els[i].getElementsByTagName("code")[0]
@@ -16,7 +41,8 @@ document.addEventListener("nav", () => {
       button.type = "button"
       button.innerHTML = svgCopy
       button.ariaLabel = "Copy source"
-      function onClick() {
+      function onClick(e: MouseEvent) {
+        e.stopPropagation()
         navigator.clipboard.writeText(source).then(
           () => {
             button.blur()
@@ -31,7 +57,15 @@ document.addEventListener("nav", () => {
       }
       button.addEventListener("click", onClick)
       window.addCleanup(() => button.removeEventListener("click", onClick))
-      els[i].prepend(button)
+
+      const collapsibleFig = els[i].closest("figure.code-collapsible")
+      const headerRight = collapsibleFig?.querySelector<HTMLElement>(".code-header-right")
+      if (headerRight) {
+        button.classList.add("code-header-copy")
+        headerRight.appendChild(button)
+      } else {
+        els[i].prepend(button)
+      }
     }
   }
 })

@@ -10,9 +10,99 @@ Design philosophy (Open-Canvas Editorial / Keynote style):
 
 from __future__ import annotations
 
+import atexit
 from dataclasses import dataclass
+import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 from xml.sax.saxutils import escape
+
+_DIAGRAMS_DIR = Path(__file__).resolve().parent
+_MATH_CACHE_PATH = _DIAGRAMS_DIR / ".math_cache.json"
+_TEX_WORKER_PATH = _DIAGRAMS_DIR / "tex_to_svg.mjs"
+_MATH_CACHE: dict[str, dict] | None = None
+_MATH_CACHE_DIRTY = False
+_TEX_PROC: subprocess.Popen[str] | None = None
+
+
+def _load_math_cache() -> dict[str, dict]:
+    global _MATH_CACHE
+    if _MATH_CACHE is None:
+        if _MATH_CACHE_PATH.exists():
+            try:
+                _MATH_CACHE = json.loads(_MATH_CACHE_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                _MATH_CACHE = {}
+        else:
+            _MATH_CACHE = {}
+    return _MATH_CACHE
+
+
+def _save_math_cache() -> None:
+    global _MATH_CACHE_DIRTY
+    if _MATH_CACHE_DIRTY and _MATH_CACHE is not None:
+        _MATH_CACHE_PATH.write_text(
+            json.dumps(_MATH_CACHE, ensure_ascii=False), encoding="utf-8"
+        )
+        _MATH_CACHE_DIRTY = False
+
+
+def _shutdown_tex_worker() -> None:
+    global _TEX_PROC
+    _save_math_cache()
+    if _TEX_PROC is not None:
+        try:
+            if _TEX_PROC.stdin:
+                _TEX_PROC.stdin.close()
+            _TEX_PROC.wait(timeout=2)
+        except Exception:
+            _TEX_PROC.kill()
+        _TEX_PROC = None
+
+
+atexit.register(_shutdown_tex_worker)
+
+
+def _get_tex_worker() -> subprocess.Popen[str]:
+    global _TEX_PROC
+    if _TEX_PROC is None or _TEX_PROC.poll() is not None:
+        node_bin = shutil.which("node") or "/opt/homebrew/bin/node"
+        _TEX_PROC = subprocess.Popen(
+            [node_bin, str(_TEX_WORKER_PATH)],
+            cwd=str(_DIAGRAMS_DIR.parent),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            env={**os.environ, "PATH": f"/opt/homebrew/bin:{os.environ.get('PATH', '')}"},
+        )
+    return _TEX_PROC
+
+
+def render_tex_svg(tex: str, display: bool = False) -> dict:
+    """Render a LaTeX expression to cached pure-SVG vector paths via MathJax."""
+    global _MATH_CACHE_DIRTY
+    cache = _load_math_cache()
+    key = f"{'D' if display else 'I'}:{tex}"
+    if key in cache:
+        return cache[key]
+    proc = _get_tex_worker()
+    assert proc.stdin is not None and proc.stdout is not None
+    proc.stdin.write(json.dumps({"tex": tex, "display": display}, ensure_ascii=False) + "\n")
+    proc.stdin.flush()
+    resp_line = proc.stdout.readline()
+    if not resp_line:
+        err = proc.stderr.read() if proc.stderr else ""
+        raise RuntimeError(f"tex_to_svg worker exited unexpectedly: {err}")
+    data = json.loads(resp_line)
+    if "error" in data:
+        raise RuntimeError(f"TeX render error for {tex!r}: {data['error']}")
+    cache[key] = data
+    _MATH_CACHE_DIRTY = True
+    return data
 
 FONT_SANS = (
     "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', "
@@ -57,16 +147,19 @@ CHIP_STYLES: dict[str, ChipStyle] = {
 def estimate_text_width(text: str, font_size: float = 13.0, mono: bool = False) -> float:
     width = 0.0
     for ch in text:
-        if ord(ch) > 0x2E80:
-            width += font_size * 1.02
+        code = ord(ch)
+        if code > 0x2E80 or (0x2460 <= code <= 0x24FF) or (0x2190 <= code <= 0x21FF):
+            width += font_size * 1.04
         elif mono:
             width += font_size * 0.62
-        elif ch in "ilI.,;:!|'\" ":
-            width += font_size * 0.34
+        elif ch in "ilI.,;:!|'\" ()[]":
+            width += font_size * 0.30
         elif ch in "mwMW@":
-            width += font_size * 0.80
+            width += font_size * 0.78
+        elif ch.isupper():
+            width += font_size * 0.64
         else:
-            width += font_size * 0.56
+            width += font_size * 0.49
     return width
 
 
@@ -104,6 +197,127 @@ class Canvas:
             f'font-size="{size}" font-weight="{weight}" fill="{fill}" '
             f'text-anchor="{anchor}" dominant-baseline="{baseline}"{ls}>{escape(content)}</text>'
         )
+
+    def math(
+        self,
+        x: float,
+        y: float,
+        tex: str,
+        *,
+        size: float = 13.0,
+        color: str = "ink",
+        anchor: str = "start",
+        baseline: str = "alphabetic",
+        display: bool = False,
+    ) -> tuple[float, float]:
+        """Render a LaTeX formula as crisp self-contained SVG vector paths; returns (w_px, h_px)."""
+        fill = COLORS.get(color, color)
+        data = render_tex_svg(tex, display=display)
+        vx, vy, vw, vh = data["viewBox"]
+        # 1em = 1000 MathJax units; 1.06 matches PingFang SC visual cap-height cleanly
+        scale = (size * 1.06) / 1000.0
+        w_px = vw * scale
+        h_px = vh * scale
+
+        if anchor == "middle":
+            tx = x - (vx + vw / 2.0) * scale
+        elif anchor == "end":
+            tx = x - (vx + vw) * scale
+        else:
+            tx = x - vx * scale
+
+        if baseline == "central":
+            ty = y - (vy + vh / 2.0) * scale
+        else:
+            ty = y
+
+        inner = data["inner"].replace("currentColor", fill)
+        self._elements.append(
+            f'<g transform="translate({tx:.2f},{ty:.2f}) scale({scale:.5f})">{inner}</g>'
+        )
+        return w_px, h_px
+
+    def math_chip(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        tex: str,
+        *,
+        style: str = "plain",
+        font_size: float = 13.0,
+        rx: float = 6,
+    ) -> tuple[float, float]:
+        """Borderless tinted chip containing a centered LaTeX formula; returns (cx, cy)."""
+        s = CHIP_STYLES[style]
+        stroke_attr = f' stroke="{s.stroke}" stroke-width="0.9"' if s.stroke else ""
+        self._elements.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
+            f'rx="{rx}" fill="{s.fill}"{stroke_attr}/>'
+        )
+        cx, cy = x + w / 2.0, y + h / 2.0
+        self.math(cx, cy, tex, size=font_size, color=s.text, anchor="middle", baseline="central")
+        return cx, cy
+
+    def rich_line(
+        self,
+        x: float,
+        y: float,
+        parts: list[str | tuple],
+        *,
+        size: float = 12.0,
+        color: str = "ink",
+        anchor: str = "start",
+        bold: bool = False,
+        baseline: str = "alphabetic",
+        gap: float = 2.5,
+    ) -> float:
+        """
+        Render a single line mixing prose strings and LaTeX math on a unified baseline.
+        Each item in `parts` is either:
+          - a str (rendered with FONT_SANS)
+          - ("math", tex) or ("math", tex, color_override)
+          - ("text", content, color_override) or ("text", content, color_override, bold_override)
+        Returns total rendered width in px.
+        """
+        measured: list[tuple[str, str, float, str, bool]] = []
+        math_scale = (size * 1.06) / 1000.0
+        for item in parts:
+            if isinstance(item, str):
+                w = estimate_text_width(item, size, mono=False)
+                measured.append(("text", item, w, color, bold))
+            elif item[0] == "math":
+                tex = item[1]
+                col = item[2] if len(item) > 2 else color
+                data = render_tex_svg(tex, display=False)
+                w = data["viewBox"][2] * math_scale
+                measured.append(("math", tex, w, col, False))
+            elif item[0] == "text":
+                txt = item[1]
+                col = item[2] if len(item) > 2 else color
+                b = item[3] if len(item) > 3 else bold
+                w = estimate_text_width(txt, size, mono=False)
+                measured.append(("text", txt, w, col, b))
+            else:
+                raise ValueError(f"Unsupported rich_line part: {item!r}")
+
+        total_w = sum(m[2] for m in measured) + gap * max(0, len(measured) - 1)
+        if anchor == "middle":
+            cur_x = x - total_w / 2.0
+        elif anchor == "end":
+            cur_x = x - total_w
+        else:
+            cur_x = x
+
+        y_base = y + 0.36 * size if baseline == "central" else y
+        for idx, (kind, val, w, col, b) in enumerate(measured):
+            if kind == "text":
+                self.text(cur_x, y_base, val, size=size, color=col, anchor="start", bold=b, baseline="alphabetic")
+            else:
+                self.math(cur_x, y_base, val, size=size, color=col, anchor="start", baseline="alphabetic")
+            cur_x += w + (gap if idx < len(measured) - 1 else 0.0)
+        return total_w
 
     def rule(
         self,
