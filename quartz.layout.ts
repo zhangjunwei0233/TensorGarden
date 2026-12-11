@@ -7,6 +7,10 @@ export const sharedPageComponents: SharedLayout = {
   header: [],
   afterBody: [],
   footer: Component.Footer({
+    author: {
+      name: "Junwei Zhang",
+      url: "https://zhangjunwei0233.github.io/",
+    },
     links: {
       GitHub: "https://github.com/zhangjunwei0233/TensorGarden",
     },

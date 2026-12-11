@@ -42,12 +42,16 @@
   --strongColor: #224a3f;
   --folderColor: #5e8a78;
   --activeNavColor: #2f5d50;
+  --brandTensor: #1b4236;
+  --brandGarden: #4a8c74;
 }
 
 :root[saved-theme="dark"] {
   --strongColor: #98cbb8;
   --folderColor: #6c9183;
   --activeNavColor: #98cbb8;
+  --brandTensor: #589681;
+  --brandGarden: #a2d4c2;
 }
 
 // Wider desktop canvas & sidebars with clean single-line Explorer items

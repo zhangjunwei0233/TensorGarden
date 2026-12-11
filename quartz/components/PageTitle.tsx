@@ -14,7 +14,16 @@ const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzCompo
     <h2 class={classNames(displayClass, "page-title")}>
       <a href={homeHref}>
         <img class="page-title-logo" src={logoPath} alt="" width={28} height={28} />
-        <span>{title}</span>
+        <span class="page-title-text">
+          {title === "TensorGarden" ? (
+            <>
+              <span class="brand-tensor">Tensor</span>
+              <span class="brand-garden">Garden</span>
+            </>
+          ) : (
+            title
+          )}
+        </span>
       </a>
     </h2>
   )
@@ -31,6 +40,19 @@ PageTitle.css = `
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+}
+
+.page-title .brand-tensor {
+  color: var(--brandTensor);
+}
+
+.page-title .brand-garden {
+  color: var(--brandGarden);
+  transition: color 0.18s ease;
+}
+
+.page-title a:hover .brand-garden {
+  color: var(--tertiary);
 }
 
 .page-title-logo {
