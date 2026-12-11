@@ -558,41 +558,38 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
         const unitX = dx / distance
         const unitY = dy / distance
 
+        const arrowSize = 3.6
+        const arrowAngle = Math.PI / 5.4 // ~33 degrees (crisp, readable arrow width over fine line)
+        const arrowGap = 1.1
+        const targetRadius = nodeRadius(linkData.target)
+        const canDrawArrow = showArrows && distance > targetRadius + arrowGap + arrowSize + 1
+
         // Calculate line endpoint
         let lineEndX = targetX
         let lineEndY = targetY
 
-        if (showArrows) {
-          const arrowSize = 6
-          const targetRadius = nodeRadius(linkData.target)
-
-          // Calculate the endpoint of the line (offset by arrow size only)
-          lineEndX = targetX - unitX * (targetRadius + arrowSize * 0.5)
-          lineEndY = targetY - unitY * (targetRadius + arrowSize * 0.5)
+        if (canDrawArrow) {
+          const baseOffset = targetRadius + arrowGap + arrowSize * Math.cos(arrowAngle)
+          lineEndX = targetX - unitX * baseOffset
+          lineEndY = targetY - unitY * baseOffset
         }
 
-        // Draw the line
+        // Draw the hairline link
         l.gfx.moveTo(sourceX, sourceY)
         l.gfx.lineTo(lineEndX, lineEndY)
-        l.gfx.stroke({ alpha: l.alpha, width: 1, color: l.color })
+        l.gfx.stroke({ alpha: l.alpha, width: l.active ? 0.9 : 0.55, color: l.color })
 
-        // Draw arrow head if enabled
-        if (showArrows) {
-          const arrowSize = 6
-          const arrowAngle = Math.PI / 6 // 30 degrees
-          const targetRadius = nodeRadius(linkData.target)
+        // Draw crisp arrow head if enabled
+        if (canDrawArrow) {
+          const angle = Math.atan2(dy, dx)
+          const arrowTipX = targetX - unitX * (targetRadius + arrowGap)
+          const arrowTipY = targetY - unitY * (targetRadius + arrowGap)
 
-          // Position arrow tip at the edge of the target node
-          const arrowTipX = targetX - unitX * targetRadius
-          const arrowTipY = targetY - unitY * targetRadius
+          const arrowX1 = arrowTipX - arrowSize * Math.cos(angle - arrowAngle)
+          const arrowY1 = arrowTipY - arrowSize * Math.sin(angle - arrowAngle)
+          const arrowX2 = arrowTipX - arrowSize * Math.cos(angle + arrowAngle)
+          const arrowY2 = arrowTipY - arrowSize * Math.sin(angle + arrowAngle)
 
-          // Calculate arrow base points
-          const arrowX1 = arrowTipX - arrowSize * Math.cos(Math.atan2(dy, dx) - arrowAngle)
-          const arrowY1 = arrowTipY - arrowSize * Math.sin(Math.atan2(dy, dx) - arrowAngle)
-          const arrowX2 = arrowTipX - arrowSize * Math.cos(Math.atan2(dy, dx) + arrowAngle)
-          const arrowY2 = arrowTipY - arrowSize * Math.sin(Math.atan2(dy, dx) + arrowAngle)
-
-          // Draw arrow triangle
           l.gfx.moveTo(arrowTipX, arrowTipY)
           l.gfx.lineTo(arrowX1, arrowY1)
           l.gfx.lineTo(arrowX2, arrowY2)

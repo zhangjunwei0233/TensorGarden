@@ -50,7 +50,7 @@ const TOPIC_NODES: TopicNodeConfig[] = [
     x: 418,
     y: 448,
     zone: "root",
-    status: "sprout",
+    status: "seed",
     label: { zh: "概率论与数理统计", en: "Probability & Statistics" },
     desc: {
       zh: "分布、最大似然与贝叶斯推断，量化不确定性的语言",
@@ -58,8 +58,6 @@ const TOPIC_NODES: TopicNodeConfig[] = [
     },
     labelAlign: "middle",
     dy: 27,
-    targetSlug: { zh: "zh/概率论与数理统计/index" as FullSlug },
-    countPrefix: { zh: "zh/概率论与数理统计/" },
   },
   {
     id: "opt",
