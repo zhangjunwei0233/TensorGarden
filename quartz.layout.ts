@@ -22,8 +22,15 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index" && page.fileData.slug !== "zh/index",
     }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => page.fileData.slug !== "index" && page.fileData.slug !== "zh/index",
+    }),
     Component.TagList(),
+    Component.ConditionalRender({
+      component: Component.GardenTree(),
+      condition: (page) => page.fileData.slug === "index" || page.fileData.slug === "zh/index",
+    }),
   ],
   left: [
     Component.PageTitle(),
@@ -60,7 +67,21 @@ export const defaultContentPageLayout: PageLayout = {
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [
+    Component.ConditionalRender({
+      component: Component.Breadcrumbs(),
+      condition: (page) => page.fileData.slug !== "zh/index",
+    }),
+    Component.ArticleTitle(),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => page.fileData.slug !== "zh/index",
+    }),
+    Component.ConditionalRender({
+      component: Component.GardenTree(),
+      condition: (page) => page.fileData.slug === "zh/index",
+    }),
+  ],
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),

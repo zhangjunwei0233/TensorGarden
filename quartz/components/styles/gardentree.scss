@@ -1,0 +1,384 @@
+.garden-tree-hero {
+  // Light mode: neutral warm-stone wood silhouette + whisper-subtle muted sage foliage
+  --gt-wood-deep: #d6d6d3;
+  --gt-wood-mid: #ddddda;
+  --gt-wood-light: #e3e3e0;
+  --gt-root-mid: #d8d8d5;
+  --gt-bark-highlight: #f2f2f0;
+
+  --gt-leaf-dark: #bec8c3;
+  --gt-leaf-mid: #cbd4cf;
+  --gt-leaf-light: #d7dfdb;
+  --gt-canopy-wash: rgba(162, 174, 168, 0.085);
+  --gt-canopy-tier: rgba(154, 168, 162, 0.065);
+  --gt-canopy-core: rgba(162, 174, 168, 0.055);
+
+  --gt-soil-top: #b8b8b4;
+  --gt-soil-line: #cececa;
+
+  --gt-amber: #d97706;
+  --gt-amber-soft: rgba(217, 119, 6, 0.16);
+  --gt-pine-soft: rgba(47, 93, 80, 0.14);
+  --gt-bud-stroke: #949996;
+
+  margin: 0.25rem 0 1.25rem 0;
+}
+
+:root[saved-theme="dark"] .garden-tree-hero {
+  // Dark mode: pure neutral graphite silhouette on #161617 + whisper-muted foliage
+  --gt-wood-deep: #2a2a2d;
+  --gt-wood-mid: #303033;
+  --gt-wood-light: #36363a;
+  --gt-root-mid: #28282b;
+  --gt-bark-highlight: #454549;
+
+  --gt-leaf-dark: #333b38;
+  --gt-leaf-mid: #3a4440;
+  --gt-leaf-light: #434e4a;
+  --gt-canopy-wash: rgba(130, 146, 139, 0.055);
+  --gt-canopy-tier: rgba(130, 146, 139, 0.045);
+  --gt-canopy-core: rgba(130, 146, 139, 0.04);
+
+  --gt-soil-top: #525256;
+  --gt-soil-line: #38383c;
+
+  --gt-amber: #d89b48;
+  --gt-amber-soft: rgba(216, 155, 72, 0.2);
+  --gt-pine-soft: rgba(124, 179, 159, 0.2);
+  --gt-bud-stroke: #6e7274;
+}
+
+.garden-tree-subtitle {
+  margin: 0.35rem 0 0.75rem 0;
+  color: var(--darkgray);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  opacity: 0.88;
+}
+
+.garden-tree-canvas-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0.25rem 0 0 0;
+}
+
+.garden-tree-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+
+  text {
+    user-select: none;
+    font-family: var(--bodyFont);
+  }
+}
+
+.gt-backdrop {
+  opacity: 0.72;
+}
+
+.gt-wood-system {
+  opacity: 0.78;
+}
+
+// Quiet low-saturation foliage silhouette
+.gt-leaf {
+  path:first-child {
+    transition: opacity 240ms ease;
+  }
+
+  .gt-leaf-vein {
+    fill: none;
+    stroke: var(--light);
+    stroke-width: 0.65;
+    stroke-linecap: round;
+    opacity: 0.24;
+  }
+
+  &.gt-leaf-dark path:first-child {
+    fill: var(--gt-leaf-dark);
+    opacity: 0.52;
+  }
+
+  &.gt-leaf-mid path:first-child {
+    fill: var(--gt-leaf-mid);
+    opacity: 0.46;
+  }
+
+  &.gt-leaf-light path:first-child {
+    fill: var(--gt-leaf-light);
+    opacity: 0.4;
+  }
+
+  &.gt-leaf-amber path:first-child {
+    fill: var(--gt-leaf-dark);
+    opacity: 0.42;
+  }
+}
+
+.gt-mote {
+  fill: var(--gt-amber);
+  opacity: 0.28;
+}
+
+// Interactive dependency veins (quiet at rest, luminous flow on hover)
+.gt-edge-base {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, stroke 240ms ease, stroke-width 240ms ease;
+
+  &.is-up {
+    stroke: var(--secondary);
+    stroke-width: 2.8;
+    opacity: 0.36;
+  }
+
+  &.is-down {
+    stroke: var(--gt-amber);
+    stroke-width: 2.8;
+    opacity: 0.4;
+  }
+
+  &.gt-edge-cross.is-up,
+  &.gt-edge-cross.is-down {
+    stroke-width: 2;
+    opacity: 0.3;
+  }
+}
+
+.gt-edge-flow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 6 10;
+  stroke-width: 2.6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+
+  &.is-up {
+    stroke: var(--secondary);
+    opacity: 0.92;
+    animation: gtSapFlow 1.35s linear infinite;
+  }
+
+  &.is-down {
+    stroke: var(--gt-amber);
+    opacity: 0.95;
+    animation: gtSapFlow 1.25s linear infinite;
+  }
+}
+
+@keyframes gtSapFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+// Topic nodes: clear focal points over the quiet tree silhouette
+.gt-node {
+  cursor: pointer;
+  outline: none;
+  text-decoration: none !important;
+  background: none !important;
+  transition: opacity 220ms ease;
+
+  .gt-node-halo {
+    fill: var(--gt-pine-soft);
+    opacity: 0;
+    transition: opacity 220ms ease, transform 220ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .gt-node-core {
+    transition: transform 200ms ease, fill 200ms ease, stroke 200ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .gt-node-inner {
+    fill: var(--light);
+    pointer-events: none;
+  }
+
+  .gt-bloom-ring {
+    fill: none;
+    stroke: var(--gt-amber);
+    stroke-width: 1.1;
+    stroke-dasharray: 2.5 4.5;
+    opacity: 0.65;
+  }
+
+  &.gt-status-planted {
+    .gt-node-core {
+      fill: var(--secondary);
+      stroke: var(--light);
+      stroke-width: 2.5;
+    }
+    .gt-node-halo {
+      opacity: 0.55;
+    }
+  }
+
+  &.gt-status-sprout {
+    .gt-node-core {
+      fill: var(--tertiary);
+      stroke: var(--light);
+      stroke-width: 2.2;
+    }
+    .gt-node-halo {
+      opacity: 0.38;
+    }
+  }
+
+  &.gt-status-bloom {
+    .gt-node-core {
+      fill: var(--gt-amber);
+      stroke: var(--light);
+      stroke-width: 2.4;
+    }
+    .gt-node-halo {
+      fill: var(--gt-amber-soft);
+      opacity: 0.72;
+    }
+  }
+
+  &.gt-status-seed {
+    cursor: default;
+    .gt-node-core {
+      fill: var(--light);
+      stroke: var(--gt-bud-stroke);
+      stroke-width: 1.9;
+      stroke-dasharray: 3 2.5;
+    }
+  }
+
+  &:hover,
+  &:focus-visible,
+  &.is-selected {
+    .gt-node-halo {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+    .gt-node-core {
+      transform: scale(1.14);
+    }
+  }
+
+  &.is-up {
+    .gt-node-halo {
+      fill: var(--gt-pine-soft);
+      opacity: 0.95;
+    }
+  }
+
+  &.is-down {
+    .gt-node-halo {
+      fill: var(--gt-amber-soft);
+      opacity: 0.95;
+    }
+  }
+
+  &.is-dimmed {
+    opacity: 0.28;
+  }
+}
+
+.gt-node-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--dark);
+  paint-order: stroke;
+  stroke: var(--light);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: fill 200ms ease;
+
+  &.gt-label-bloom {
+    fill: var(--gt-amber);
+  }
+
+  &.gt-label-seed {
+    font-weight: 500;
+    fill: var(--gray);
+  }
+}
+
+.gt-clickable:hover .gt-node-label {
+  fill: var(--secondary);
+}
+
+.gt-node-count {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--tertiary);
+  paint-order: stroke;
+  stroke: var(--light);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.garden-tree-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.2rem;
+  min-height: 1.6rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.1rem 0.1rem 0.1rem;
+  border-top: 1px solid var(--lightgray);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.garden-tree-inspector {
+  flex: 1 1 320px;
+  min-width: 0;
+  color: var(--darkgray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  .gt-insp-hint {
+    color: var(--gray);
+  }
+
+  .gt-insp-title {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .gt-insp-sep {
+    margin: 0 0.4rem;
+    color: var(--gray);
+  }
+
+  .gt-insp-desc {
+    color: var(--darkgray);
+  }
+
+  .gt-insp-cta {
+    margin-left: 0.45rem;
+    color: var(--secondary);
+    font-weight: 600;
+  }
+}
+
+@media all and (max-width: 600px) {
+  .gt-node-label {
+    font-size: 16px;
+  }
+  .gt-node-count {
+    font-size: 12.5px;
+  }
+  .garden-tree-inspector {
+    white-space: normal;
+  }
+}
