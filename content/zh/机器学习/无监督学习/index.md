@@ -3,9 +3,6 @@ title: 无监督学习
 draft: "false"
 tags:
   - 机器学习
-aliases:
-  - 无监督学习
-  - Unsupervised Learning
 lang: zh
 translationKey: ml-unsupervised
 ---

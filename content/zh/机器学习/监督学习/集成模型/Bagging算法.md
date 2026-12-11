@@ -6,8 +6,6 @@ tags:
   - 监督学习
   - 集成模型
 aliases:
-  - Bagging
-  - Bagging算法
   - 随机森林
 lang: zh
 translationKey: ml-bagging

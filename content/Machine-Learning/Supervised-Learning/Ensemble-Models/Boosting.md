@@ -6,7 +6,6 @@ tags:
   - Supervised-Learning
   - Ensemble-Models
 aliases:
-  - Boosting
   - AdaBoost
   - GBDT
 lang: en

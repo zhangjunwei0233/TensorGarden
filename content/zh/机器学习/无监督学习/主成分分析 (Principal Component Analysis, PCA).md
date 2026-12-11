@@ -6,9 +6,7 @@ tags:
   - 无监督学习
   - 降维
 aliases:
-  - PCA
   - 主成分分析
-  - Principal Component Analysis
 lang: zh
 translationKey: ml-pca
 ---

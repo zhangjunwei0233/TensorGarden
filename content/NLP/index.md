@@ -4,7 +4,6 @@ draft: "false"
 tags:
   - NLP
 aliases:
-  - NLP
   - Natural Language Processing
 lang: en
 translationKey: nlp-index

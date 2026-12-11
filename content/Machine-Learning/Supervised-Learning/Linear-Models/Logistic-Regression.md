@@ -6,7 +6,6 @@ tags:
   - Supervised-Learning
   - Linear-Models
 aliases:
-  - Logistic Regression
   - Softmax Regression
 lang: en
 translationKey: ml-logistic-regression

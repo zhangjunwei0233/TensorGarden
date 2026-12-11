@@ -7,7 +7,6 @@ tags:
   - Clustering
 aliases:
   - K-Means
-  - K-Means Clustering
 lang: en
 translationKey: ml-kmeans
 ---

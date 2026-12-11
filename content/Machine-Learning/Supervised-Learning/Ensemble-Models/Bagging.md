@@ -6,7 +6,6 @@ tags:
   - Supervised-Learning
   - Ensemble-Models
 aliases:
-  - Bagging
   - Random Forest
 lang: en
 translationKey: ml-bagging

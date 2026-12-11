@@ -7,8 +7,6 @@ tags:
   - 树状模型
 aliases:
   - 决策树
-  - Decision Tree
-  - 随机森林
 lang: zh
 translationKey: ml-decision-tree
 ---

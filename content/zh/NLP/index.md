@@ -4,7 +4,6 @@ draft: "false"
 tags:
   - NLP
 aliases:
-  - NLP
   - 自然语言处理
 lang: zh
 translationKey: nlp-index

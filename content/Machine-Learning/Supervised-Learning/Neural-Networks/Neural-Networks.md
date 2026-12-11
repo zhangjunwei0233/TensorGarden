@@ -6,7 +6,6 @@ tags:
   - Supervised-Learning
   - Deep-Learning
 aliases:
-  - Neural Networks
   - MLP
   - Multilayer Perceptron
   - Backpropagation

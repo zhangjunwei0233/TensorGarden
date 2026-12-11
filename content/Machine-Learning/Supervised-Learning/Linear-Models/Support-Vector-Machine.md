@@ -7,7 +7,6 @@ tags:
   - Linear-Models
 aliases:
   - SVM
-  - Support Vector Machine
   - Kernel Trick
 lang: en
 translationKey: ml-svm

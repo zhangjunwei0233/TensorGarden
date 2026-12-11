@@ -7,12 +7,10 @@ tags:
   - 线性模型
 aliases:
   - 线性回归
-  - Linear Regression
   - 单变量线性回归
   - 多变量线性回归
   - 多项式回归
   - 岭回归
-  - Lasso
 lang: zh
 translationKey: ml-linear-regression
 ---

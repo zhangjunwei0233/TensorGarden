@@ -3,9 +3,6 @@ title: 监督学习
 draft: false
 tags:
   - 机器学习
-aliases:
-  - 监督学习
-  - Supervised Learning
 lang: zh
 translationKey: ml-supervised
 ---

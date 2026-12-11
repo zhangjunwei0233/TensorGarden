@@ -3,8 +3,6 @@ title: Unsupervised Learning
 draft: "false"
 tags:
   - Machine-Learning
-aliases:
-  - Unsupervised Learning
 lang: en
 translationKey: ml-unsupervised
 ---

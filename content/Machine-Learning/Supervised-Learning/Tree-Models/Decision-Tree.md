@@ -6,7 +6,6 @@ tags:
   - Supervised-Learning
   - Tree-Models
 aliases:
-  - Decision Tree
   - CART
 lang: en
 translationKey: ml-decision-tree

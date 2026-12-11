@@ -3,8 +3,6 @@ title: Supervised Learning
 draft: "false"
 tags:
   - Machine-Learning
-aliases:
-  - Supervised Learning
 lang: en
 translationKey: ml-supervised
 ---

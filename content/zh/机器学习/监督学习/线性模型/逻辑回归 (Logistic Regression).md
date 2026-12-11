@@ -7,7 +7,6 @@ tags:
   - 线性模型
 aliases:
   - 逻辑回归
-  - Logistic Regression
   - Softmax回归
 lang: zh
 translationKey: ml-logistic-regression

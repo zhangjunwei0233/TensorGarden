@@ -7,9 +7,7 @@ tags:
   - 深度学习
 aliases:
   - 神经网络
-  - Neural Networks
   - 多层感知机
-  - MLP
   - 反向传播
 lang: zh
 translationKey: ml-neural-networks

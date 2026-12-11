@@ -6,7 +6,6 @@ tags:
   - Supervised-Learning
   - Linear-Models
 aliases:
-  - Linear Regression
   - Polynomial Regression
   - Ridge Regression
   - Lasso

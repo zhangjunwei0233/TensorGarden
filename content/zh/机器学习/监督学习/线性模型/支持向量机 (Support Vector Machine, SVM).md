@@ -7,8 +7,6 @@ tags:
   - 线性模型
 aliases:
   - 支持向量机
-  - SVM
-  - Support Vector Machine
   - 核技巧
 lang: zh
 translationKey: ml-svm

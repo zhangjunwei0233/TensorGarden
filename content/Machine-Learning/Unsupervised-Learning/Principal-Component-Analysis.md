@@ -7,7 +7,6 @@ tags:
   - Dimensionality-Reduction
 aliases:
   - PCA
-  - Principal Component Analysis
 lang: en
 translationKey: ml-pca
 ---

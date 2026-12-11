@@ -4,7 +4,6 @@ draft: "false"
 tags:
   - Machine-Learning
 aliases:
-  - Machine Learning
   - ML
 lang: en
 translationKey: ml-index

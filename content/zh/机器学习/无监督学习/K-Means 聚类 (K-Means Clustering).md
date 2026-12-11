@@ -6,9 +6,7 @@ tags:
   - 无监督学习
   - 聚类
 aliases:
-  - K-Means
   - K-Means 聚类
-  - K-Means Clustering
 lang: zh
 translationKey: ml-kmeans
 ---

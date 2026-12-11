@@ -5,11 +5,6 @@ tags:
   - 机器学习
   - 监督学习
   - 集成模型
-aliases:
-  - Boosting
-  - Boosting算法
-  - AdaBoost
-  - GBDT
 lang: zh
 translationKey: ml-boosting
 ---

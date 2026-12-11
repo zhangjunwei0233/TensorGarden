@@ -4,9 +4,6 @@ draft: "false"
 tags:
   - NLP
   - Tokenizer
-aliases:
-  - BPE
-  - Byte-Pair Encoding
 lang: zh
 translationKey: nlp-bpe
 ---

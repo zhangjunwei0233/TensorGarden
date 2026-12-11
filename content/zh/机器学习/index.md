@@ -3,9 +3,6 @@ title: 机器学习
 draft: "false"
 tags:
   - 机器学习
-aliases:
-  - 机器学习
-  - Machine Learning
 lang: zh
 translationKey: ml-index
 ---
